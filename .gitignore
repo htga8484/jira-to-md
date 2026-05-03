@@ -1,0 +1,52 @@
+# --- Python build artifacts -------------------------------------------------
+# These are auto-generated when Python runs your code or when you build a
+# package for distribution. They should never be committed.
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# --- Virtual environments ---------------------------------------------------
+# A virtual environment is an isolated Python install for one project.
+# It can be hundreds of MB and is recreated locally — never commit it.
+.venv/
+venv/
+ENV/
+env/
+
+# --- Testing & coverage -----------------------------------------------------
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# --- IDE / editor metadata --------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- Operating system clutter -----------------------------------------------
+.DS_Store
+Thumbs.db
+
+# --- Project-specific: NEVER commit these ----------------------------------
+# Encrypted credentials file (Fernet password fallback).
+*.enc
+# Plain credential files in case someone accidentally bypasses encryption.
+credentials.json
+.jira_to_md_token.json
+# State file tracking last-fetched timestamps per issue.
+.jira_to_md_state.json
+# Error log produced by the tool at runtime.
+errors.log
+# Default output folder name used in examples.
+Jira_Work_Items/
+
+# --- Local environment variable file ---------------------------------------
+# If a user puts JIRA_API_TOKEN etc. into a .env file, do not commit it.
+.env
+.env.local

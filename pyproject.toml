@@ -1,0 +1,87 @@
+# pyproject.toml — the modern Python project configuration file.
+#
+# This single file replaces older patterns like setup.py / setup.cfg.
+# It tells `pip` how to install your project, what its dependencies are,
+# and what command-line scripts to register.
+#
+# After someone clones this repo they can run:
+#     pip install .
+# ...and they will get a `jira-to-md` command on their PATH.
+#
+# For local development (so edits to jira_to_md.py take effect immediately
+# without re-installing) use:
+#     pip install -e .
+
+
+# --- Build system: how to package this project for distribution ------------
+# `setuptools` is the long-standing, batteries-included Python build backend.
+# We use it here because it has native, well-tested support for "single-module"
+# projects (one .py file at the repo root, no package directory). Hatchling's
+# equivalent path requires `force-include`, which in turn copies the file
+# into site-packages instead of linking to the source — breaking editable
+# installs (`pip install -e .`). Setuptools' `py-modules` directive points
+# directly at the source, so edits take effect without reinstalling.
+[build-system]
+requires      = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+
+# --- Project metadata ------------------------------------------------------
+[project]
+name            = "jira-to-md"
+version         = "0.1.0"
+description     = "Extract Jira Cloud issues into structured local Markdown files."
+readme          = "README.md"
+requires-python = ">=3.10"
+license         = { text = "MIT" }
+authors         = [{ name = "Mithun Mohandas" }]
+keywords        = ["jira", "markdown", "atlassian", "cli", "export", "documentation"]
+
+# These classifiers are metadata used by PyPI to categorise the project.
+# They do not affect functionality — they just help people find the package.
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development",
+    "Topic :: Utilities",
+]
+
+# --- Runtime dependencies --------------------------------------------------
+# These are installed automatically when someone runs `pip install jira-to-md`.
+dependencies = [
+    "requests >= 2.31",        # HTTP client for talking to the Jira REST API.
+    "keyring >= 24.0",         # Cross-platform secure credential storage.
+    "cryptography >= 41.0",    # Fernet encryption used as a fallback when
+                               # keyring isn't available (e.g. headless Linux).
+    "platformdirs >= 4.0",     # Resolves the right config-file path on each OS
+                               # (~/.config on Linux, %LOCALAPPDATA% on Windows,
+                               # ~/Library/Application Support on macOS).
+]
+
+# --- Optional dependencies -------------------------------------------------
+# Installed only when explicitly requested: `pip install -e ".[test]"`.
+[project.optional-dependencies]
+test = ["pytest >= 7.0"]
+
+
+# --- Console scripts -------------------------------------------------------
+# This creates a `jira-to-md` command. When the user runs it, Python will
+# import `jira_to_md.cli` and call its `main()` function.
+[project.scripts]
+jira-to-md = "jira_to_md.cli:main"
+
+
+# --- Setuptools build target ----------------------------------------------
+# We use the modern `src/` layout: the package source lives under
+# `src/jira_to_md/` rather than at the repo root. This prevents
+# accidental imports from a checkout that wasn't pip-installed (which
+# can hide packaging bugs) and is the current Python best practice.
+[tool.setuptools.packages.find]
+where = ["src"]

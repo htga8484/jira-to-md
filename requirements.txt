@@ -1,0 +1,15 @@
+# requirements.txt
+#
+# This file lists the third-party Python libraries this project needs.
+# Install everything with:
+#     pip install -r requirements.txt
+#
+# This is an alternative to `pip install .` for users who just want to run
+# the script directly (e.g. python jira_to_md.py ...) without installing
+# the project as a package. The same dependencies are also declared in
+# pyproject.toml — keep them in sync.
+
+requests>=2.31         # HTTP client for the Jira REST API.
+keyring>=24.0          # Cross-platform secure credential storage.
+cryptography>=41.0     # Fernet symmetric encryption (password fallback).
+platformdirs>=4.0      # Cross-platform config directory paths.
